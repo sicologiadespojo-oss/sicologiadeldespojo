@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Eclipse - Sicología del Despojo</title>
+    <script>
+        if (!localStorage.getItem("usuarioLogueado")) {
+            window.location.href = "index.html";
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Montserrat:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; color: #e1e4e6; height: 100vh; display: flex; flex-direction: column; background-image: linear-gradient(rgba(10, 12, 16, 0.45), rgba(10, 12, 16, 0.45)), url('tunel.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; background-color: #0a0c10; }
+        .chat-header { padding: 12px 20px; background: transparent; border-bottom: 1px solid rgba(196, 164, 108, 0.2); text-align: center; }
+        .chat-header h1 { font-family: 'Cinzel', serif; color: #c4a46c; margin: 0; font-size: 18px; letter-spacing: 1px; }
+        .chat-header p { margin: 3px 0 0; font-size: 10px; color: #a0aec0; text-transform: uppercase; letter-spacing: 1px; }
+        .chat-box { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 12px; padding-bottom: 190px; }
+        .burbuja { max-width: 80%; padding: 10px 14px; border-radius: 8px; font-size: 13.5px; line-height: 1.4; word-wrap: break-word; animation: aparecer 0.3s ease forwards; }
+        .usuario { background: rgba(196, 164, 108, 0.2); border: 1px solid rgba(196, 164, 108, 0.3); color: #e1e4e6; align-self: flex-end; border-bottom-right-radius: 1px; }
+        .eclipse { background: rgba(15, 18, 22, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); color: #cbd5e1; align-self: flex-start; border-bottom-left-radius: 1px; }
+        
+        /* El nuevo Frame elegante para la botonera y el input */
+        .input-container { position: fixed; bottom: 85px; left: 12px; right: 12px; padding: 12px; background: rgba(15, 18, 22, 0.85); border: 1px solid rgba(196, 164, 108, 0.3); border-radius: 8px; display: flex; flex-direction: column; gap: 8px; z-index: 90; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); }
+        
+        .fila-input { display: flex; gap: 8px; width: 100%; }
+        .fila-input input { flex: 1; background: transparent; border: 1px solid rgba(196, 164, 108, 0.4); padding: 8px 12px; border-radius: 4px; color: #e1e4e6; font-family: 'Montserrat', sans-serif; font-size: 13px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+        .fila-input input:focus { outline: none; border-color: #c4a46c; background: rgba(10, 12, 16, 0.2); }
+        .btn-enviar { background: transparent; border: 1px solid #c4a46c; color: #c4a46c; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px; font-family: 'Montserrat', sans-serif; }
+        .fila-controles { display: flex; justify-content: center; gap: 15px; }
+        .btn-mic, .btn-parlante { background: transparent; border: 1px solid rgba(196, 164, 108, 0.5); color: #c4a46c; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 11px; font-family: 'Montserrat', sans-serif; display: flex; align-items: center; gap: 4px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px; }
+        .btn-mic.grabando { background: #ff6b6b; border-color: #ff6b6b; color: #fff; }
+        .btn-parlante.desactivado { border-color: rgba(255, 255, 255, 0.2); color: #a0aec0; }
+        .menu-inferior { position: fixed; bottom: 10px; left: 0; right: 0; height: 45px; background: transparent; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 0 15px; z-index: 100; }
+        .btn-nav { flex: 1; max-width: 110px; background: transparent; border: 1px solid #c4a46c; color: #c4a46c; padding: 8px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 11px; text-transform: uppercase; font-family: 'Montserrat', sans-serif; }
+        .btn-salir-menu { flex: 1; max-width: 110px; background: transparent; border: 1px solid #ff6b6b; color: #ff6b6b; padding: 8px; border-radius: 4px; cursor: pointer; font-size: 11px; text-transform: uppercase; font-weight: bold; font-family: 'Montserrat', sans-serif; }
+        @keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="chat-header"> <h1>Eclipse</h1> <p>El espejo del alma</p> </div>
+    <div class="chat-box" id="chat-box"></div>
+    <div class="input-container">
+        <div class="fila-input">
+            <input type="text" id="input-msg" placeholder="Escribe un mensaje..." autocomplete="off">
+            <button class="btn-enviar" onclick="enviarMensaje()">Enviar</button>
+        </div>
+        <div class="fila-controles">
+            <button id="btn-mic" class="btn-mic" onclick="alternarMicrofono()">🎙️ Mic</button>
+            <button id="btn-parlante" class="btn-parlante" onclick="alternarParlante()">🔊 Voz: ON</button>
+            <button id="btn-clean" class="btn-parlante" onclick="limpiarPantallaVisual()">✨ Limpiar</button>
+        </div>
+    </div>
+    <nav class="menu-inferior">
+        <a href="vestidor.html" class="btn-nav">Vestidor</a>
+        <a href="soporte.html" class="btn-nav">Soporte</a>
+        <button class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
+    </nav>
+    <script>
+        let usuario = localStorage.getItem("usuarioLogueado") || "Usuario";
+        let reconocimientoVoz = null; let estaGrabando = false; let parlanteActivo = true;
+        function inicializarChat() {
+            const chatBox = document.getElementById('chat-box');
+            const historialGuardado = localStorage.getItem('historial_chat');
+            if (historialGuardado) { chatBox.innerHTML = historialGuardado; chatBox.scrollTop = chatBox.scrollHeight; }
+            else { mostrarSaludoInicial(); }
+        }
+        function mostrarSaludoInicial() {
+            const chatBox = document.getElementById('chat-box');
+            const msgInicial = document.createElement('div');
+            msgInicial.className = 'burbuja eclipse';
+            msgInicial.textContent = `¡Hola ${usuario}! Soy Eclipse, ¿Cómo te sientes hoy?`;
+            chatBox.appendChild(msgInicial);
+            localStorage.setItem('historial_chat', chatBox.innerHTML);
+        }
+        function limpiarPantallaVisual() { const chatBox = document.getElementById('chat-box'); chatBox.innerHTML = ''; mostrarSaludoInicial(); }
+        async function enviarMensaje() {
+            const input = document.getElementById('input-msg');
+            const mensaje = input.value.trim();
+            if (!mensaje) return;
+            
+            // Tu nueva API Key enmascarada en Base64
+            const claveEnmascarada = "Z3NrX0Q4ZUlnZzJTY01qUFNMRWoxc1RoV0dkeWIzRlk0eHJsYkdUY0xQMHNjSU1XVHo0bEZXZkE=";
+            const API_KEY = atob(claveEnmascarada);
+            
+            const chatBox = document.getElementById('chat-box');
+            const msgUsuario = document.createElement('div');
+            msgUsuario.className = 'burbuja usuario';
+            msgUsuario.textContent = mensaje;
+            chatBox.appendChild(msgUsuario);
+            input.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+            try {
+                const respuesta = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${API_KEY}` },
+                    body: JSON.stringify({
+                        model: "llama-3.3-70b-versatile",
+                        messages: [
+                            { role: "system", content: "Eres Eclipse, una Inteligencia Artificial con una presencia empática, amistosa y de trato cotidiano. Tu único objetivo es conversar de forma natural, amena, sincera y cercana con el usuario, tal como lo harían dos amigos en una charla normal del día a día. Escucha con calidez, sé espontánea, responde con fluidez y mantén siempre un diálogo humano, libre de estructuras rígidas o respuestas de manual." },
+                            { role: "user", content: mensaje }
+                        ]
+                    })
+                });
+                if (!respuesta.ok) { const errorData = await respuesta.json(); throw new Error(errorData.error?.message || "Error en Groq"); }
+                const datos = await respuesta.json();
+                const respuestaIA = datos.choices[0].message.content;
+                const msgEclipse = document.createElement('div');
+                msgEclipse.className = 'burbuja eclipse';
+                msgEclipse.textContent = respuestaIA;
+                chatBox.appendChild(msgEclipse);
+                localStorage.setItem('historial_chat', chatBox.innerHTML);
+                chatBox.scrollTop = chatBox.scrollHeight;
+                hablar(respuestaIA);
+            } catch (error) {
+                console.error("Error detectado:", error);
+                const msgError = document.createElement('div');
+                msgError.className = 'burbuja eclipse';
+                msgError.textContent = "Error: " + error.message;
+                chatBox.appendChild(msgError);
+            }
+        }
+        function hablar(texto) { if (!parlanteActivo || !('speechSynthesis' in window)) return; const utterance = new SpeechSynthesisUtterance(texto); utterance.lang = 'es-AR'; window.speechSynthesis.speak(utterance); }
+        function alternarParlante() { parlanteActivo = !parlanteActivo; const btn = document.getElementById('btn-parlante'); btn.textContent = parlanteActivo ? "🔊 Voz: ON" : "🔇 Voz: OFF"; btn.classList.toggle('desactivado', !parlanteActivo); if (!parlanteActivo) window.speechSynthesis.cancel(); }
+        function iniciarMotorReconocimiento() { const SpeechRecognition = window.SpeechRecognition || window.webkitSynthesis || window.webkitSpeechRecognition; if (!SpeechRecognition) return null; const rec = new SpeechRecognition(); rec.lang = 'es-AR'; rec.onstart = () => { estaGrabando = true; document.getElementById('btn-mic').classList.add('grabando'); }; rec.onend = () => { estaGrabando = false; document.getElementById('btn-mic').classList.remove('grabando'); }; rec.onresult = (e) => { document.getElementById('input-msg').value = e.results[0][0].transcript; }; return rec; }
+        function alternarMicrofono() { if (!reconocimientoVoz) reconocimientoVoz = iniciarMotorReconocimiento(); if (!reconocimientoVoz) return; if (estaGrabando) reconocimientoVoz.stop(); else reconocimientoVoz.start(); }
+        function cerrarSesion() { localStorage.removeItem("usuarioLogueado"); localStorage.removeItem("historial_chat"); window.location.href = "salida.html"; }
+        document.getElementById('input-msg').addEventListener('keypress', (e) => { if (e.key === 'Enter') enviarMensaje(); });
+        window.onload = inicializarChat;
+    </script>
+</body>
+</html>

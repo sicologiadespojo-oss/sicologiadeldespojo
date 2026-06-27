@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>El Observatorio - Sicología del Despojo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* (Mantenemos exactamente tus mismos estilos para no romper nada) */
+        body { margin: 0; padding: 24px; box-sizing: border-box; font-family: 'Montserrat', sans-serif; color: #e1e4e6; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding-bottom: 100px; background-image: linear-gradient(rgba(10, 12, 16, 0.45), rgba(10, 12, 16, 0.45)), url('tunel.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-color: #0a0c10; text-align: center; }
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin: 20px 0; }
+        .contenedor-ritual { width: 100%; max-width: 350px; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+        .fase { display: none; width: 100%; }
+        .fase.activa { display: block; animation: fadein 0.8s; }
+        @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+        textarea { width: 100%; height: 120px; background: rgba(10, 12, 16, 0.6); border: 1px solid #c4a46c; color: #fff; padding: 15px; box-sizing: border-box; border-radius: 4px; font-family: 'Montserrat'; resize: none; margin-bottom: 15px; }
+        .btn-ritual { padding: 12px 30px; border: 1px solid #c4a46c; background: transparent; color: #c4a46c; cursor: pointer; text-transform: uppercase; font-size: 12px; letter-spacing: 2px; width: 100%; margin-bottom: 10px; }
+        #contador-text { font-size: 11px; color: #c4a46c; margin-bottom: 10px; opacity: 0.8; }
+        .menu-inferior { position: fixed; bottom: 0; left: 0; right: 0; height: 75px; background: rgba(15, 18, 22, 0.95); backdrop-filter: blur(10px); border-top: 1px solid rgba(196, 164, 108, 0.25); display: flex; justify-content: center; align-items: center; gap: 15px; padding: 0 20px; z-index: 100; }
+        .btn-nav { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c; color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 12px; text-transform: uppercase; }
+        .btn-salir-menu { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer; font-size: 12px; text-transform: uppercase; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>El Observatorio</h1>
+
+    <div class="contenedor-ritual">
+        <div id="fase-1" class="fase activa">
+            <p>¿Qué ves desde aquí arriba?</p>
+            <div id="contador-text">Registro 0 de 10</div>
+            <textarea id="intencion" placeholder="Registrá tu estado de claridad actual..."></textarea>
+            <button class="btn-ritual" onclick="sellarVision()">Sellar Visión</button>
+        </div>
+
+        <div id="fase-3" class="fase">
+            <p id="mensaje-final">Visión sellada al archivo.</p>
+            <button class="btn-ritual" onclick="pasarAFase(1)">Nuevo Registro</button>
+            <button id="btn-descargar" class="btn-ritual" style="display:none; border-color: #e3d3b4; color: #e3d3b4;" onclick="descargarRegistros()">Descargar .txt</button>
+        </div>
+    </div>
+
+    <nav class="menu-inferior">
+        <a href="vestidor.html" class="btn-nav">Vestidor</a>
+        <button class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
+    </nav>
+
+    <script>
+        // Cargar registros al iniciar
+        let registros = JSON.parse(localStorage.getItem('observatorio_datos') || '[]');
+        actualizarContador();
+
+        function sellarVision() {
+            const input = document.getElementById('intencion');
+            if (input.value.trim() === "") return;
+            
+            const nuevoRegistro = {
+                id: registros.length + 1,
+                fecha: new Date().toLocaleDateString(),
+                texto: input.value
+            };
+            
+            registros.push(nuevoRegistro);
+            localStorage.setItem('observatorio_datos', JSON.stringify(registros));
+            
+            input.value = "";
+            actualizarContador();
+            pasarAFase(3);
+        }
+
+        function actualizarContador() {
+            const cont = document.getElementById('contador-text');
+            const btnDesc = document.getElementById('btn-descargar');
+            cont.textContent = `Registro ${registros.length} de 10`;
+            
+            // Mostrar botón de descarga si hay al menos 1 registro
+            if(registros.length > 0) btnDesc.style.display = "block";
+        }
+
+        function descargarRegistros() {
+            let contenido = "SICOLOGÍA DEL DESPOJO - ARCHIVO DE CLARIDAD\n" + "=".repeat(40) + "\n\n";
+            registros.forEach(r => {
+                contenido += `REGISTRO #${r.id} (${r.fecha}):\n${r.texto}\n${"-".repeat(20)}\n\n`;
+            });
+            
+            const blob = new Blob([contenido], {type: 'text/plain'});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'archivo_claridad.txt';
+            a.click();
+        }
+
+        function pasarAFase(n) {
+            document.querySelectorAll('.fase').forEach(f => f.classList.remove('activa'));
+            document.getElementById('fase-' + n).classList.add('activa');
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioLogueado");
+            window.location.href = "salida.html";
+        }
+    </script>
+</body>
+</html>

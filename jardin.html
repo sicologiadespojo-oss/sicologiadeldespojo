@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Jardín de Cenizas - Sicología del Despojo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 24px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; padding-bottom: 100px;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.7), rgba(10, 12, 16, 0.7)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            background-color: #0a0c10; text-align: center;
+        }
+
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin: 20px 0; }
+        
+        .contenedor-jardin { width: 100%; max-width: 300px; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+        
+        /* El efecto de disolución */
+        #input-ceniza { 
+            width: 100%; height: 120px; background: rgba(10, 12, 16, 0.4); 
+            border: 1px solid #c4a46c; color: #fff; padding: 15px; 
+            box-sizing: border-box; border-radius: 4px; font-family: 'Montserrat'; 
+            resize: none; margin-bottom: 15px;
+            transition: all 2.5s ease-in-out; /* La clave del efecto */
+        }
+        
+        .disolver {
+            filter: blur(15px); /* Se desenfoca */
+            opacity: 0;         /* Se hace transparente */
+            letter-spacing: 20px; /* Se expande como si fuera humo */
+            transform: scale(0.8); /* Se contrae hacia el centro */
+        }
+        
+        .btn-ritual { 
+            padding: 12px 30px; border: 1px solid #c4a46c; background: transparent; 
+            color: #c4a46c; cursor: pointer; text-transform: uppercase; 
+            font-size: 11px; letter-spacing: 2px; width: 100%; 
+        }
+        .btn-ritual:active { background: #c4a46c; color: #0a0c10; }
+
+        #feedback { font-style: italic; color: #c4a46c; margin-top: 20px; opacity: 0; transition: opacity 1s; }
+
+        /* Menú Inferior */
+        .menu-inferior { 
+            position: fixed; bottom: 0; left: 0; right: 0; height: 75px; 
+            background: rgba(15, 18, 22, 0.95); backdrop-filter: blur(10px); 
+            border-top: 1px solid rgba(196, 164, 108, 0.25); 
+            display: flex; justify-content: center; align-items: center; gap: 15px; padding: 0 20px; z-index: 100; 
+        }
+        .btn-nav { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c; color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 12px; text-transform: uppercase; }
+        .btn-salir-menu { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer; font-size: 12px; text-transform: uppercase; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Jardín de Cenizas</h1>
+
+    <div class="contenedor-jardin">
+        <div id="area-transmutacion">
+            <p>Deposita aquí lo que deseas soltar.</p>
+            <textarea id="input-ceniza" placeholder="Escribí lo que querés dejar ir..."></textarea>
+            <button class="btn-ritual" onclick="transmutar()">Convertir en Ceniza</button>
+        </div>
+        <p id="feedback">Cenizas al viento.</p>
+    </div>
+
+    <nav class="menu-inferior">
+        <a href="vestidor.html" class="btn-nav">Vestidor</a>
+        <button class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
+    </nav>
+
+    <script>
+        function transmutar() {
+            const input = document.getElementById('input-ceniza');
+            const feedback = document.getElementById('feedback');
+            const btn = document.querySelector('.btn-ritual');
+
+            if (input.value.trim() === "") return;
+
+            // Bloqueamos el botón para que no lo presionen dos veces
+            btn.style.display = "none";
+            
+            // Aplicamos el efecto de disolución
+            input.classList.add('disolver');
+            
+            // Esperamos a que termine la animación (2.5 segundos)
+            setTimeout(() => {
+                input.style.display = "none"; // Ocultamos totalmente
+                feedback.style.opacity = "1"; // Mostramos el mensaje
+                
+                // Reiniciamos para un próximo ritual
+                setTimeout(() => {
+                    feedback.style.opacity = "0";
+                    input.style.display = "block";
+                    input.classList.remove('disolver');
+                    input.value = "";
+                    btn.style.display = "block";
+                }, 2000);
+            }, 2500);
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioLogueado");
+            window.location.href = "salida.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Bitácora - Sicología del Despojo</title>
+    
+    <script>
+        // Verificación de seguridad
+        if (!localStorage.getItem("usuarioLogueado")) {
+            window.location.href = "salida.html";
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Montserrat:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 20px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; 
+            background-image: linear-gradient(rgba(10, 12, 16, 0.5), rgba(10, 12, 16, 0.5)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
+            background-color: #0a0c10; padding-bottom: 95px;
+        }
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin-bottom: 25px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
+        
+        .contenedor-bitacora { width: 100%; max-width: 300px; }
+        #lista-registros { list-style: none; padding: 0; margin-bottom: 20px; }
+        .item-registro { 
+            padding: 8px 0; border-bottom: 1px solid rgba(196, 164, 108, 0.2); 
+            font-size: 13px; color: #cbd5e1; font-style: italic;
+        }
+
+        #input-estado {
+            width: 100%; padding: 12px; background: rgba(30, 41, 59, 0.6);
+            border: 1px solid #c4a46c; color: white; border-radius: 4px; box-sizing: border-box;
+            margin-bottom: 5px;
+        }
+        
+        .contador { text-align: right; font-size: 11px; color: #c4a46c; margin-bottom: 15px; }
+
+        .btn-guardar {
+            width: 100%; padding: 12px; background: #c4a46c;
+            border: none; color: #0a0c10; font-weight: bold; border-radius: 4px; 
+            cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* MENÚ INFERIOR DE DOS BOTONES */
+        .menu-inferior { 
+            position: fixed; bottom: 0; left: 0; right: 0; height: 75px; 
+            background: rgba(15, 18, 22, 0.9); backdrop-filter: blur(10px); 
+            border-top: 1px solid rgba(196, 164, 108, 0.25); 
+            display: flex; justify-content: center; align-items: center; gap: 15px; padding: 0 20px; z-index: 100; 
+        }
+        .btn-nav { 
+            flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c;
+            color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none;
+            text-align: center; font-weight: bold; font-size: 12px; text-transform: uppercase;
+        }
+        .btn-salir-menu {
+            flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b;
+            color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer;
+            font-size: 12px; text-transform: uppercase; font-weight: bold;
+        }
+
+        /* ESTILO DEL TOAST PERSONALIZADO */
+        .toast-notificacion {
+            position: fixed;
+            top: -60px; left: 50%; transform: translateX(-50%);
+            background: rgba(10, 12, 16, 0.95);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(196, 164, 108, 0.5);
+            color: #e3d3b4; padding: 12px 20px; border-radius: 4px;
+            font-size: 13px; font-weight: 600; z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            transition: top 0.4s ease, opacity 0.4s ease;
+            opacity: 0; pointer-events: none;
+            width: 90%; max-width: 280px; text-align: center;
+        }
+        .toast-notificacion.mostrar { top: 20px; opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <h1>Bitácora</h1>
+    <div class="contenedor-bitacora">
+        <ul id="lista-registros"></ul>
+        <input type="text" id="input-estado" placeholder="¿Cómo te sentís hoy?" maxlength="50">
+        <div id="contador-lbl" class="contador">0 / 10</div>
+        <button class="btn-guardar" onclick="agregarRegistro()">Registrar Estado</button>
+    </div>
+
+    <nav class="menu-inferior">
+        <a href="vestidor.html" class="btn-nav">Vestidor</a>
+        <button class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
+    </nav>
+
+    <script>
+        const usuario = localStorage.getItem("usuarioLogueado") || "Anónimo";
+        let bitacora = JSON.parse(localStorage.getItem(`bitacora_${usuario}`)) || [];
+
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioLogueado");
+            window.location.href = "salida.html";
+        }
+
+        function renderizar() {
+            const lista = document.getElementById('lista-registros');
+            lista.innerHTML = "";
+            bitacora.forEach(texto => {
+                const li = document.createElement('li');
+                li.className = 'item-registro';
+                li.textContent = `• ${texto}`;
+                lista.appendChild(li);
+            });
+            document.getElementById('contador-lbl').textContent = `${bitacora.length} / 10`;
+        }
+
+        function mostrarToast(mensaje) {
+            let toast = document.getElementById('toast-alerta');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'toast-alerta';
+                toast.className = 'toast-notificacion';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = mensaje;
+            toast.classList.add('mostrar');
+            setTimeout(() => {
+                toast.classList.remove('mostrar');
+            }, 3000);
+        }
+
+        function agregarRegistro() {
+            const input = document.getElementById('input-estado');
+            if (input.value.trim() === "") return;
+
+            bitacora.push(input.value);
+            localStorage.setItem(`bitacora_${usuario}`, JSON.stringify(bitacora));
+            input.value = "";
+            renderizar();
+
+            if (bitacora.length >= 10) {
+                const contenido = bitacora.join("\n");
+                navigator.clipboard.writeText(contenido).then(() => {
+                    mostrarToast("Bitácora completa. Se ha copiado al portapapeles.");
+                    bitacora = [];
+                    localStorage.setItem(`bitacora_${usuario}`, JSON.stringify(bitacora));
+                    renderizar();
+                });
+            }
+        }
+        renderizar();
+    </script>
+</body>
+</html>

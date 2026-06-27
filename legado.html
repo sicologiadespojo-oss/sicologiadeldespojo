@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>El Legado - Sicología del Despojo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Montserrat:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            margin: 0; padding: 15px 15px 90px 15px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.45), rgba(10, 12, 16, 0.45)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            background-color: #0a0c10;
+        }
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 20px; margin: 20px 0; text-align: center; }
+        
+        .subtitulo-legado {
+            font-family: 'Montserrat', sans-serif;
+            color: #e3d3b4;
+            font-size: 11px;
+            font-style: italic;
+            line-height: 1.5;
+            max-width: 280px;
+            margin: -10px auto 25px auto;
+            text-align: center;
+            opacity: 0.85;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+        }
+        
+        .legado-container { width: 100%; max-width: 350px; }
+        
+        /* Tarjeta compacta */
+        .obra-card { 
+            background: rgba(10, 12, 16, 0.6); backdrop-filter: blur(6px);
+            border: 1px solid rgba(196, 164, 108, 0.3); border-radius: 8px;
+            padding: 10px 12px; margin-bottom: 10px; position: relative;
+        }
+        
+        .obra-header { display: flex; justify-content: space-between; align-items: center; }
+        .obra-titulo { color: #c4a46c; font-weight: bold; font-size: 13px; cursor: pointer; }
+        .obra-fecha { font-size: 9px; color: #888; margin-top: 2px; }
+        
+        /* Vista previa o resumen de la obra */
+        .obra-resumen {
+            display: none;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #cbd5e1;
+            font-style: italic;
+            line-height: 1.4;
+            border-top: 1px solid rgba(196, 164, 108, 0.15);
+            padding-top: 8px;
+            text-align: left;
+            word-wrap: break-word;
+        }
+        .obra-resumen.show-resumen { display: block; }
+        
+        /* Menú de 3 puntos */
+        .menu-kebab { cursor: pointer; color: #c4a46c; font-size: 20px; line-height: 10px; padding: 5px; }
+        .dropdown { 
+            display: none; position: absolute; right: 10px; top: 35px;
+            background: #1a1d23; border: 1px solid #c4a46c; border-radius: 8px;
+            padding: 5px; z-index: 10; min-width: 100px; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .dropdown.show { display: block; }
+        .dropdown button { 
+            display: block; width: 100%; background: none; border: none; 
+            color: #e1e4e6; padding: 6px; text-align: left; font-size: 11px; cursor: pointer;
+        }
+        .dropdown button:hover { background: rgba(196, 164, 108, 0.2); }
+        .btn-del { color: #ff6b6b !important; }
+
+        /* Navegación */
+        .menu-inferior { 
+            position: fixed; bottom: 0; left: 0; right: 0; height: 70px; 
+            background: rgba(15, 18, 22, 0.95); border-top: 1px solid #c4a46c; 
+            display: flex; justify-content: center; align-items: center; gap: 8px; padding: 0 10px; z-index: 100; 
+        }
+        .btn-nav { width: 100%; max-width: 200px; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c; color: #c4a46c; padding: 10px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 11px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <h1>El Legado</h1>
+    <div class="subtitulo-legado">Aquí quedan almacenadas tus obras o textos hasta que decidas su destino</div>
+    
+    <div class="legado-container" id="lista-obras"></div>
+
+    <nav class="menu-inferior">
+        <a href="alquimia.html" class="btn-nav">Alquimia</a>
+    </nav>
+
+    <script>
+        const lista = document.getElementById('lista-obras');
+        let biblioteca = JSON.parse(localStorage.getItem('alquimia_legado') || '[]');
+
+        function renderizar() {
+            lista.innerHTML = "";
+            biblioteca.forEach((obra, index) => {
+                const fragmento = obra.contenido.length > 120 ? obra.contenido.substring(0, 120) + "..." : obra.contenido;
+                lista.innerHTML += `
+                    <div class="obra-card">
+                        <div class="obra-header">
+                            <div class="obra-titulo" onclick="toggleResumen(${index})">${obra.titulo}</div>
+                            <div class="menu-kebab" onclick="toggleMenu(${index})">⋮</div>
+                        </div>
+                        <div class="obra-fecha">${obra.fecha}</div>
+                        <div class="obra-resumen" id="resumen-${index}">${fragmento}</div>
+                        <div class="dropdown" id="menu-${index}">
+                            <button onclick="continuar(${index})">Continuar</button>
+                            <button onclick="descargarIndividual(${index})">Descargar</button>
+                            <button class="btn-del" onclick="eliminar(${index})">Eliminar</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function toggleMenu(index) {
+            const menu = document.getElementById(`menu-${index}`);
+            document.querySelectorAll('.dropdown').forEach(m => { if(m !== menu) m.classList.remove('show'); });
+            menu.classList.toggle('show');
+        }
+
+        function toggleResumen(index) {
+            const resumen = document.getElementById(`resumen-${index}`);
+            resumen.classList.toggle('show-resumen');
+        }
+
+        function continuar(index) {
+            sessionStorage.setItem('obraEnEdicion', JSON.stringify({ ...biblioteca[index], index }));
+            window.location.href = 'alquimia.html';
+        }
+
+        function descargarIndividual(index) {
+            const obra = biblioteca[index];
+            const texto = `TÍTULO: ${obra.titulo}\nFECHA: ${obra.fecha}\n\n${obra.contenido}`;
+            const blob = new Blob([texto], {type: 'text/plain'});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${obra.titulo.replace(/ /g, "_")}.txt`;
+            a.click();
+        }
+
+        function eliminar(index) {
+            if(confirm("¿Soltar esta obra?")) {
+                biblioteca.splice(index, 1);
+                localStorage.setItem('alquimia_legado', JSON.stringify(biblioteca));
+                renderizar();
+            }
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.menu-kebab')) {
+                document.querySelectorAll('.dropdown').forEach(m => m.classList.remove('show'));
+            }
+        }
+
+        renderizar();
+    </script>
+</body>
+</html>

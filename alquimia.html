@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Taller de Alquimia - Sicología del Despojo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Montserrat:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            margin: 0; padding: 15px 15px 75px 15px; box-sizing: border-box; /* MODIFICADO: Menos espacio muerto abajo */
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.45), rgba(10, 12, 16, 0.45)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            background-color: #0a0c10; text-align: center;
+        }
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 20px; margin: 10px 0; text-shadow: 2px 2px 10px rgba(0,0,0,1); }
+        
+        .taller-container { 
+            width: 100%; max-width: 350px; flex-grow: 1; 
+            display: flex; flex-direction: column;
+        }
+        
+        .descripcion { 
+            font-style: italic; color: #e3d3b4; margin-bottom: 10px; 
+            font-size: 12px; line-height: 1.4; opacity: 0.9;
+        }
+        
+        input#titulo-obra { 
+            width: 100%; background: rgba(10, 12, 16, 0.6);
+            backdrop-filter: blur(6px); border: 1px solid rgba(196, 164, 108, 0.3); 
+            color: #fff; padding: 10px; border-radius: 8px; box-sizing: border-box;
+            margin-top: 15px;    
+            margin-bottom: 15px; 
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        textarea { 
+            height: calc(60vh - 10px); /* MODIFICADO: Reducido 10px a pedido de Juanma */
+            width: 100%; background: rgba(10, 12, 16, 0.6);
+            backdrop-filter: blur(6px); border: 1px solid rgba(196, 164, 108, 0.3); 
+            color: #fff; padding: 15px; border-radius: 8px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; resize: none; margin-bottom: 15px;
+            transition: height 0.3s ease;
+        }
+        
+        .btn-alquimia { 
+            width: 100%; padding: 12px; border: 1px solid #c4a46c; 
+            background: rgba(196, 164, 108, 0.1); color: #c4a46c; 
+            cursor: pointer; text-transform: uppercase; letter-spacing: 2px; 
+            font-weight: 600; border-radius: 8px;
+        }
+        .btn-alquimia:active { background: #c4a46c; color: #0a0c10; transform: scale(0.98); }
+
+        /* Navegación Inferior */
+        .menu-inferior { 
+            position: fixed; bottom: 0; left: 0; right: 0; height: 70px; 
+            background: rgba(15, 18, 22, 0.95); backdrop-filter: blur(10px); 
+            border-top: 1px solid rgba(196, 164, 108, 0.25); display: flex; 
+            justify-content: center; align-items: center; gap: 8px; padding: 0 10px; z-index: 100; 
+        }
+        .btn-nav { flex: 1; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c; color: #c4a46c; padding: 10px 5px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 11px; text-transform: uppercase; }
+        .btn-salir-menu { flex: 1; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 10px 5px; border-radius: 4px; cursor: pointer; font-size: 11px; text-transform: uppercase; font-weight: bold; }
+
+        /* ESTILO DEL TOAST PERSONALIZADO */
+        .toast-notificacion {
+            position: fixed;
+            top: -60px; left: 50%; transform: translateX(-50%);
+            background: rgba(10, 12, 16, 0.95);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(196, 164, 108, 0.5);
+            color: #e3d3b4; padding: 12px 20px; border-radius: 4px;
+            font-size: 13px; font-weight: 600; z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            transition: top 0.4s ease, opacity 0.4s ease;
+            opacity: 0; pointer-events: none;
+            width: 90%; max-width: 280px; text-align: center;
+        }
+        .toast-notificacion.mostrar { top: 20px; opacity: 1; }
+
+        /* ESTILOS MODO DESPOJO TOTAL */
+        .btn-focus {
+            background: none; border: none; color: #ffffff; /* MODIFICADO: Ahora es blanco visible */
+            font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
+            cursor: pointer; margin-bottom: 6px; align-self: flex-end;
+            font-family: 'Montserrat', sans-serif; padding: 0;
+        }
+        body.despojo-total h1,
+        body.despojo-total .descripcion,
+        body.despojo-total #titulo-obra,
+        body.despojo-total .menu-inferior {
+            display: none !important;
+        }
+        body.despojo-total textarea {
+            height: 75vh;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Taller de Alquimia</h1>
+    
+    <div class="taller-container">
+        <div class="descripcion">
+            Este es tu espacio de creación, sentite libre y dale rienda suelta a tus sentidos.
+        </div>
+        
+        <input type="text" id="titulo-obra" placeholder="Título de la obra...">
+        <button class="btn-focus" id="btn-focus" onclick="toggleDespojoTotal()">Enfocar Lienzo</button>
+        <textarea id="lienzo" placeholder="Aquí el barro se vuelve obra..."></textarea>
+        <button class="btn-alquimia" onclick="transmutar()">Transmutar</button>
+    </div>
+
+    <nav class="menu-inferior">
+        <a href="vestidor.html" class="btn-nav">Vestidor</a>
+        <a href="legado.html" class="btn-nav">Legado</a>
+        <button class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
+    </nav>
+
+    <script>
+        window.onload = function() {
+            const data = sessionStorage.getItem('obraEnEdicion');
+            if (data) {
+                const { titulo, contenido, index } = JSON.parse(data);
+                document.getElementById('titulo-obra').value = titulo;
+                document.getElementById('lienzo').value = contenido;
+                window.indiceEdicion = index;
+                sessionStorage.removeItem('obraEnEdicion');
+            }
+        };
+
+        function toggleDespojoTotal() {
+            document.body.classList.toggle('despojo-total');
+            const btn = document.getElementById('btn-focus');
+            if (document.body.classList.contains('despojo-total')) {
+                btn.textContent = "Mostrar todo";
+            } else {
+                btn.textContent = "Enfocar Lienzo";
+            }
+        }
+
+        function mostrarToast(mensaje) {
+            let toast = document.getElementById('toast-alerta');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'toast-alerta';
+                toast.className = 'toast-notificacion';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = mensaje;
+            toast.classList.add('mostrar');
+            setTimeout(() => {
+                toast.classList.remove('mostrar');
+            }, 3000);
+        }
+
+        function transmutar() {
+            const titulo = document.getElementById('titulo-obra').value.trim();
+            const contenido = document.getElementById('lienzo').value.trim();
+            
+            if (contenido === "") return;
+            
+            let biblioteca = JSON.parse(localStorage.getItem('alquimia_legado') || '[]');
+            
+            if (typeof window.indiceEdicion !== 'undefined') {
+                biblioteca[window.indiceEdicion] = { 
+                    titulo: titulo || "Sin título", 
+                    contenido: contenido, 
+                    fecha: new Date().toLocaleDateString() 
+                };
+                mostrarToast("Tu obra ha sido actualizada.");
+                window.indiceEdicion = undefined;
+            } else {
+                const obra = {
+                    titulo: titulo || "Sin título",
+                    contenido: contenido,
+                    fecha: new Date().toLocaleDateString()
+                };
+                biblioteca.push(obra);
+                mostrarToast("Tu obra ha sido preservada.");
+            }
+            
+            localStorage.setItem('alquimia_legado', JSON.stringify(biblioteca));
+            
+            document.getElementById('lienzo').value = "";
+            document.getElementById('titulo-obra').value = "";
+            
+            // Si estaba en modo despojo, lo saca al guardar para ver el Toast completo
+            if (document.body.classList.contains('despojo-total')) {
+                toggleDespojoTotal();
+            }
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioLogueado");
+            window.location.href = "salida.html";
+        }
+    </script>
+</body>
+</html>

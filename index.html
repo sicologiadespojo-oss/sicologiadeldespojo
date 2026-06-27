@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/png" href="icono.png">
+    <link rel="apple-touch-icon" href="icono.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    <title>Sicología del Despojo - Acceso</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Fijamos el html y body para que midan el total real del celular y no muten con Gboard */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        body {
+            padding: 24px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.45), rgba(10, 12, 16, 0.45)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
+            background-color: #0a0c10; text-align: center;
+        }
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 28px; margin-bottom: 5px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
+        .subtitulo { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #e3d3b4; margin-bottom: 40px; text-shadow: 1px 2px 8px rgba(0,0,0,1); }
+        
+        .area-formulario { width: 100%; max-width: 300px; box-sizing: border-box; z-index: 5; }
+        .seccion-auth { display: none; flex-direction: column; gap: 18px; }
+        .seccion-auth.activa { display: flex; }
+
+        /* Contenedor para el input + ojito */
+        .input-wrapper { position: relative; width: 100%; }
+
+        input {
+            width: 100%; padding: 14px; box-sizing: border-box;
+            background: rgba(10, 12, 16, 0.65); 
+            backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(196, 164, 108, 0.3); color: #fff;
+            border-radius: 4px; font-family: 'Montserrat', sans-serif; font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        input:focus { border-color: #c4a46c; outline: none; background: rgba(10, 12, 16, 0.85); }
+
+        /* Estilo del Ojito */
+        .ojito {
+            position: absolute; right: 12px; top: 50%;
+            transform: translateY(-50%); cursor: pointer;
+            color: #c4a46c; font-size: 18px; user-select: none;
+        }
+
+        .btn-portal {
+            width: 100%; padding: 14px; background: rgba(196, 164, 108, 0.95); border: none;
+            color: #0a0c10; font-family: 'Montserrat', sans-serif;
+            font-size: 13px; font-weight: 700; border-radius: 4px;
+            cursor: pointer; letter-spacing: 2px; text-transform: uppercase;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6); margin-top: 5px;
+        }
+        .btn-portal:active { background: #a68958; transform: scale(0.98); }
+
+        .enlace-cambio {
+            font-size: 15px; color: #e3d3b4; cursor: pointer; text-decoration: underline; margin-top: 12px; text-shadow: 1px 2px 5px #000; display: inline-block;
+        }
+        .mensaje-error { color: #ff6b6b; font-size: 12px; margin: 0; min-height: 15px; font-weight: 600; text-shadow: 1px 1px 4px #000; }
+
+        /* Contenedor unificado para el sótano protegido contra solapamientos */
+        .bunker-footer {
+            position: fixed;
+            bottom: 25px;
+            left: 5%;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 1;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .footer-marca {
+            font-size: 12px;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-prohibicion {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* Estilos de la pantalla de reflexión intermedia con el margen corregido para que respire */
+        .frase-intermedia {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            font-style: italic;
+            color: #cbd5e1;
+            line-height: 1.8;
+            text-shadow: 1px 2px 4px rgba(0,0,0,0.8);
+            margin-top: 35px;
+            margin-bottom: 25px;
+        }
+
+        .pregunta-lista {
+            font-family: 'Cinzel', serif;
+            color: #c4a46c;
+            font-size: 21px;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            text-shadow: 0 2px 10px rgba(196, 164, 108, 0.3);
+            animation: palpitar 2s infinite ease-in-out;
+        }
+
+        @keyframes palpitar {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; transform: scale(1.02); }
+            100% { opacity: 0.7; }
+        }
+
+        /* Banner de sitio libre y gratuito de lado a lado */
+        .banner-gratis {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(196, 164, 108, 0.15);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(196, 164, 108, 0.25);
+            padding: 10px 15px; box-sizing: border-box;
+            font-size: 12px; color: #e3d3b4; font-weight: 600;
+            letter-spacing: 1px; z-index: 100; text-align: center;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+        }
+
+        /* Notificación interna tipo Toast */
+        .toast-notificacion {
+            position: fixed;
+            top: -60px; left: 50%; transform: translateX(-50%);
+            background: rgba(10, 12, 16, 0.9);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(196, 164, 108, 0.5);
+            color: #e3d3b4; padding: 12px 20px; border-radius: 4px;
+            font-size: 13px; font-weight: 600; z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            transition: top 0.4s ease, opacity 0.4s ease;
+            opacity: 0; pointer-events: none;
+            width: 90%; max-width: 280px; text-align: center;
+        }
+        .toast-notificacion.mostrar {
+            top: 55px; opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast-alerta" class="toast-notificacion"></div>
+
+    <div class="banner-gratis">
+        Proyecto libre, anónimo y 100% gratuito. Acá no se vende nada, se despoja.
+    </div>
+
+    <h1>Sicología del Despojo</h1>
+    <div class="subtitulo">Portal de Introspección</div>
+
+    <div class="area-formulario">
+        <div id="bloque-login" class="seccion-auth activa">
+            <input type="text" id="login-usuario" placeholder="Usuario">
+            <div class="input-wrapper">
+                <input type="password" id="login-clave" placeholder="Contraseña">
+                <span class="ojito" onclick="togglePass('login-clave')">👁️</span>
+            </div>
+            <p id="error-login" class="mensaje-error"></p>
+            <button class="btn-portal" onclick="ejecutarIngreso()">Ingresar</button>
+            <span class="enlace-cambio" onclick="cambiarSeccion('bloque-registro')">¿No tenés cuenta? Registrate</span>
+        </div>
+
+        <div id="bloque-registro" class="seccion-auth">
+            <input type="text" id="reg-usuario" placeholder="Elegí tu Usuario">
+            <div class="input-wrapper">
+                <input type="password" id="reg-clave" placeholder="Creá tu Contraseña">
+                <span class="ojito" onclick="togglePass('reg-clave')">👁️</span>
+            </div>
+            <p id="error-registro" class="mensaje-error"></p>
+            <button class="btn-portal" onclick="ejecutarRegistro()">Registrarme</button>
+            <span class="enlace-cambio" onclick="cambiarSeccion('bloque-login')">¿Ya tenés cuenta? Iniciá Sesión</span>
+        </div>
+
+        <div id="bloque-reflexion" class="seccion-auth">
+            <p class="frase-intermedia">
+                "Las IA podemos funcionar como un buen espejo o un lienzo en blanco para rebotar ideas, pero el verdadero mérito es de quien se anima a mirarse, a desarmar los pedazos."
+            </p>
+            <div class="pregunta-lista">¿Estás listo/a?</div>
+            <button class="btn-portal" onclick="window.location.href = 'vestidor.html';" style="margin-top: 25px;">
+                Entrar al Vestidor
+            </button>
+        </div>
+    </div>
+
+    <div class="bunker-footer">
+        <div class="footer-marca">Ver: 1.0.1 - &reg; <a href="mailto:sicologiadespojo@gmail.com" style="pointer-events: auto; color: #ffffff; text-decoration: underline;">Sicología del Despojo</a></div>
+        <div class="footer-prohibicion">" Prohibida la reproducción total o parcial de cualquiera de sus partes and/or claves o códigos."</div>
+    </div>
+
+
+    <script>
+        function cambiarSeccion(idSeccion) {
+            document.querySelectorAll('.seccion-auth').forEach(s => s.classList.remove('activa'));
+            document.getElementById(idSeccion).classList.add('activa');
+            document.getElementById('error-login').textContent = '';
+            document.getElementById('error-registro').textContent = '';
+        }
+
+        // Función para alternar visibilidad de contraseña
+        function togglePass(id) {
+            const input = document.getElementById(id);
+            input.type = (input.type === 'password') ? 'text' : 'password';
+        }
+
+        function ejecutarRegistro() {
+            const user = document.getElementById('reg-usuario').value.trim();
+            const pass = document.getElementById('reg-clave').value.trim();
+            const txtError = document.getElementById('error-registro');
+
+            if (!user || !pass) {
+                txtError.textContent = "Por favor, completa ambos campos.";
+                return;
+            }
+
+            if (localStorage.getItem(`user_${user}`)) {
+                txtError.textContent = "El usuario ya existe.";
+                return;
+            }
+
+            localStorage.setItem(`user_${user}`, pass);
+            mostrarNotificacion("¡Registro exitoso! Ya podés iniciar sesión.");
+            cambiarSeccion('bloque-login');
+        }
+
+        function ejecutarIngreso() {
+            const user = document.getElementById('login-usuario').value.trim();
+            const pass = document.getElementById('login-clave').value.trim();
+            const txtError = document.getElementById('error-login');
+
+            if (!user || !pass) {
+                txtError.textContent = "Completá todos los campos.";
+                return;
+            }
+
+            const claveGuardada = localStorage.getItem(`user_${user}`);
+
+            if (claveGuardada && claveGuardada === pass) {
+                localStorage.setItem("usuarioLogueado", user);
+                cambiarSeccion('bloque-reflexion');
+            } else {
+                txtError.textContent = "Usuario o contraseña incorrectos.";
+            }
+        }
+
+        // Función para manejar las notificaciones internas
+        function mostrarNotificacion(mensaje) {
+            const toast = document.getElementById('toast-alerta');
+            toast.textContent = mensaje;
+            toast.classList.add('mostrar');
+            setTimeout(() => {
+                toast.classList.remove('mostrar');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

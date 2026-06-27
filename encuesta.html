@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Sicología del Despojo - Encuesta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Montserrat:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-y: auto;
+        }
+        body {
+            padding: 24px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.65), rgba(10, 12, 16, 0.65)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
+            background-color: #0a0c10; text-align: center;
+        }
+        
+        .contenedor-encuesta {
+            width: 100%; max-width: 360px;
+            box-sizing: border-box;
+            padding: 10px 0;
+        }
+
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin: 0 0 8px 0; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.9); }
+        .subtitulo { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.5px; color: #e3d3b4; margin-bottom: 25px; text-shadow: 0 2px 4px rgba(0,0,0,0.9); }
+        
+        .formulario-feedback {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .grupo-campo {
+            background: rgba(15, 18, 22, 0.8);
+            border: 1px solid rgba(196, 164, 108, 0.25);
+            border-radius: 6px;
+            padding: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .grupo-campo label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #c4a46c;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        /* Estrellas de puntuación */
+        .estrellas {
+            display: flex;
+            justify-content: space-between;
+            flex-direction: row-reverse;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+        .estrellas input { display: none; }
+        .estrellas label {
+            font-size: 26px;
+            color: rgba(196, 164, 108, 0.2);
+            cursor: pointer;
+            margin: 0;
+            transition: color 0.2s;
+        }
+        .estrellas input:checked ~ label,
+        .estrellas label:hover,
+        .estrellas label:hover ~ label {
+            color: #c4a46c;
+        }
+
+        /* Textareas */
+        textarea {
+            width: 100%; height: 75px;
+            background: rgba(10, 12, 16, 0.5);
+            border: 1px solid rgba(196, 164, 108, 0.3);
+            border-radius: 4px;
+            padding: 10px; box-sizing: border-box;
+            color: #e1e4e6; font-family: 'Montserrat', sans-serif;
+            font-size: 12.5px; resize: none;
+            transition: border-color 0.2s;
+        }
+        textarea:focus { outline: none; border-color: #c4a46c; background: rgba(10, 12, 16, 0.8); }
+
+        .btn-enviar-feedback {
+            background: rgba(196, 164, 108, 0.95);
+            border: none; color: #0a0c10;
+            width: 100%; padding: 12px;
+            font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
+            border-radius: 4px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin-top: 5px;
+        }
+        .btn-enviar-feedback:active { background: #a68958; transform: scale(0.98); }
+
+        .btn-cancelar {
+            background: transparent; border: 1px solid rgba(196, 164, 108, 0.4);
+            color: #c4a46c; width: 100%; padding: 10px;
+            font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600;
+            border-radius: 4px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+            margin-top: 10px; box-sizing: border-box;
+            text-align: center; text-decoration: none; display: block;
+        }
+        .btn-cancelar:active { background: rgba(196, 164, 108, 0.1); }
+
+        /* Pantalla de éxito simulada */
+        .pantalla-exito {
+            display: none;
+            background: rgba(15, 18, 22, 0.85);
+            border: 1px solid rgba(196, 164, 108, 0.3);
+            border-radius: 8px; padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            backdrop-filter: blur(6px);
+        }
+        .pantalla-exito p { font-size: 14px; line-height: 1.6; color: #cbd5e1; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-encuesta" id="bloque-principal">
+        <h1 id="titulo-encuesta">Tu Experiencia</h1>
+        <div class="subtitulo" id="subtitulo-encuesta">Bitácora del Portal</div>
+
+        <!-- REEMPLAZADO: action apunta a Formspree, quitado data-netlify y el onsubmit anterior -->
+        <form class="formulario-feedback" id="form-feedback" action="https://formspree.io/f/xnjkppkv
+" method="POST">
+            
+            <div class="grupo-campo">
+                <label style="text-align: center;">¿Cómo calificarías tu experiencia general en el portal?</label>
+                <div class="estrellas">
+                    <input type="radio" id="star5" name="puntuacion" value="5"><label for="star5">★</label>
+                    <input type="radio" id="star4" name="puntuacion" value="4"><label for="star4">★</label>
+                    <input type="radio" id="star3" name="puntuacion" value="3"><label for="star3">★</label>
+                    <input type="radio" id="star2" name="puntuacion" value="2"><label for="star2">★</label>
+                    <input type="radio" id="star1" name="puntuacion" value="1"><label for="star1">★</label>
+                </div>
+            </div>
+
+            <div class="grupo-campo">
+                <label>¿Qué aspecto o sección del sitio te impactó o te resonó más?</label>
+                <textarea id="positivo" name="aspecto_positivo" placeholder="El diseño, la propuesta, la fluidez, algún espacio en particular..."></textarea>
+            </div>
+
+            <div class="grupo-campo">
+                <label>¿Qué sugerencia nos dejarías para enriquecer la navegación o la propuesta?</label>
+                <textarea id="mejorar" name="sugerencia_mejora" placeholder="Tu mirada nos ayuda a seguir puliendo la identidad del espacio..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar-feedback">Enviar Anónimamente</button>
+            <a href="#" class="btn-cancelar" onclick="window.history.back(); return false;">Volver</a>
+        </form>
+
+        <div class="pantalla-exito" id="mensaje-exito">
+            <h1 style="font-size: 20px;">Gracias por tu mirada</h1>
+            <p>Tu feedback anónimo fue registrado con éxito. Nos ayuda a seguir perfeccionando cada rincón de Sicología del Despojo.</p>
+            <button class="btn-enviar-feedback" onclick="window.history.back();">Regresar</button>
+        </div>
+    </div>
+
+    <script>
+        // Si usas Formspree, el formulario se redirige solo. 
+        // Si querés mantener tu diseño de pantalla de éxito, podés configurar 
+        // en el panel de Formspree una URL de redirección o usar AJAX.
+    </script>
+
+</body>
+</html>

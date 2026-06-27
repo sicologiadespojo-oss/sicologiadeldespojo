@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Libro de Autoayuda - Sicología del Despojo</title>
+    
+    <script>
+        if (!localStorage.getItem("usuarioLogueado")) {
+            window.location.href = "index.html";
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Montserrat:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 24px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background: linear-gradient(rgba(10, 12, 16, 0.45), rgba(10, 12, 16, 0.45)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
+            background-color: #0a0c10; text-align: center;
+        }
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin-bottom: 5px; letter-spacing: 2px; }
+        .subtitulo { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #e3d3b4; margin-bottom: 40px; }
+
+        .area-consulta { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 15px; }
+
+        .respuesta-libro {
+            min-height: 80px; font-size: 15px; font-style: italic; color: #f3e8ff; 
+            line-height: 1.6; text-shadow: 1px 1px 4px #000; margin-bottom: 10px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        #input-sentimiento {
+            width: 100%; padding: 14px; background: rgba(10, 12, 16, 0.6);
+            border: 1px solid rgba(196, 164, 108, 0.4); color: white; 
+            border-radius: 4px; box-sizing: border-box; font-family: 'Montserrat', sans-serif;
+            text-align: center;
+        }
+        
+        .btn-accion {
+            width: 100%; padding: 14px; background: #c4a46c; border: none;
+            color: #0a0c10; font-weight: bold; border-radius: 4px; 
+            cursor: pointer; text-transform: uppercase; letter-spacing: 1px; font-size: 12px;
+        }
+
+        /* Menú inferior unificado */
+        .menu-inferior { 
+            position: fixed; bottom: 20px; display: flex; gap: 15px; width: 100%; max-width: 300px; 
+        }
+        .btn-nav { 
+            flex: 1; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c;
+            color: #c4a46c; padding: 12px; border-radius: 4px;
+            cursor: pointer; font-size: 12px; text-decoration: none; text-transform: uppercase;
+            text-align: center; font-weight: bold;
+        }
+        .btn-salir-menu {
+            flex: 1; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b;
+            color: #ff6b6b; padding: 12px; border-radius: 4px;
+            cursor: pointer; font-size: 12px; text-transform: uppercase;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>El Libro</h1>
+    <div class="subtitulo">Respuestas del universo</div>
+
+    <div class="area-consulta">
+        <div id="respuesta" class="respuesta-libro">¿Qué sentimiento te abruma hoy?</div>
+        <input type="text" id="input-sentimiento" placeholder="Escribe aquí..." maxlength="60">
+        <button class="btn-accion" onclick="consultarLibro()">Abrir Páginas</button>
+    </div>
+
+    <div class="menu-inferior">
+        <a href="vestidor.html" class="btn-nav">Vestidor</a>
+        <button class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
+    </div>
+
+    <script>
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioLogueado");
+            window.location.href = "salida.html";
+        }
+
+        const biblioteca = {
+            triste: ["\"La tristeza es solo una nube pasajera; detrás, tu cielo sigue siendo inmenso y claro.\""],
+            enojo: ["\"El enojo es fuego. No quemes tu propia casa; respira y transmuta.\""],
+            ansiedad: ["\"Estás viviendo en un futuro que no existe. Volvé acá, este segundo es seguro.\""],
+            miedo: ["\"Tener coraje no es no tener miedo, es avanzar con los pies temblando.\""],
+            culpa: ["\"Hiciste lo mejor que pudiste con lo que sabías. Perdonate.\""],
+            genericas: ["\"Todo lo que necesitás ya habita dentro tuyo. Hacé silencio y escuchate.\""]
+        };
+
+        function consultarLibro() {
+            const input = document.getElementById('input-sentimiento');
+            const texto = input.value.toLowerCase().trim();
+            const resp = document.getElementById('respuesta');
+            if (!texto) return;
+            
+            let frase;
+            if (texto.includes("triste")) frase = biblioteca.triste[0];
+            else if (texto.includes("enojo")) frase = biblioteca.enojo[0];
+            else if (texto.includes("ansiedad")) frase = biblioteca.ansiedad[0];
+            else if (texto.includes("miedo")) frase = biblioteca.miedo[0];
+            else if (texto.includes("culpa")) frase = biblioteca.culpa[0];
+            else frase = biblioteca.genericas[Math.floor(Math.random() * biblioteca.genericas.length)];
+            
+            resp.textContent = frase;
+            input.value = "";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Sicología del Despojo - La Habitación</title>
+    
+    <script>
+        // Verificación de seguridad
+        if (!localStorage.getItem("usuarioLogueado")) {
+            window.location.href = "index.html";
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Montserrat:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 20px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; overflow-x: hidden;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.5), rgba(10, 12, 16, 0.5)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
+            background-color: #0a0c10; text-align: center;
+            padding-bottom: 95px;
+        }
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin-bottom: 5px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
+        .subtitulo { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #e3d3b4; margin-bottom: 20px; text-shadow: 1px 2px 8px rgba(0,0,0,1); }
+        
+        .mural-espejo {
+            width: 260px; height: 260px;
+            background: rgba(10, 12, 16, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+            border: 2px dashed rgba(196, 164, 108, 0.4); border-radius: 8px;
+            margin: 15px 0; display: grid; grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr); gap: 8px; padding: 8px; box-sizing: border-box;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.9), 0 4px 20px rgba(0,0,0,0.6);
+        }
+        .cuadrante { 
+            position: relative;
+            border: 1px dotted rgba(196, 164, 108, 0.2); border-radius: 4px; 
+            display: flex; justify-content: center; align-items: center; 
+            color: rgba(196, 164, 108, 0.25); font-size: 10px; text-transform: uppercase; 
+            overflow: hidden;
+        }
+
+        /* NUEVO ESTILO DE LA FRASE INTERMEDIA (Manteniendo tu estética impecable) */
+        .frase-intermedia {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e3d3b4;
+            margin: 12px 0 18px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 2px 6px rgba(0,0,0,0.8);
+        }
+
+        .banco-fragmentos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; max-width: 320px; min-height: 80px; margin-bottom: 15px; }
+        
+        .pieza-espejo { 
+            padding: 10px 12px; background: rgba(30, 41, 59, 0.85); 
+            border: 1px solid rgba(196, 164, 108, 0.4); color: #e2e8f0; 
+            border-radius: 4px; font-size: 11px; font-weight: 600; 
+            text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,0.5); 
+            touch-action: none; max-width: 120px; overflow: hidden; 
+            white-space: nowrap; text-overflow: ellipsis; 
+            z-index: 10;
+            user-select: none;
+        }
+        
+        .pieza-encastrada { 
+            position: absolute !important;
+            top: 0 !important; left: 0 !important;
+            width: 100% !important; height: 100% !important; 
+            background: rgba(196, 164, 108, 0.25) !important; 
+            border: 2px solid #c4a46c !important; 
+            color: #fff !important; 
+            display: flex !important; align-items: center; justify-content: center;
+            border-radius: 0px !important;
+        }
+
+        .portal-universo { 
+            width: 100%; max-width: 300px; height: 60px; 
+            background: linear-gradient(135deg, #111827 0%, #311042 40%, #7c2d12 75%, #ca8a04 100%); 
+            border: 1px solid rgba(234, 88, 12, 0.4); border-radius: 30px; 
+            display: none; align-items: center; justify-content: center; 
+            color: #fde047; font-size: 11px; font-weight: 700; letter-spacing: 2px; 
+            text-transform: uppercase; margin-top: 10px; 
+        }
+        
+        .caja-narrativa { width: 100%; max-width: 300px; font-size: 12px; font-style: italic; color: #cbd5e1; line-height: 1.5; text-shadow: 1px 1px 3px #000; margin-top: 10px; }
+
+        /* MENÚ INFERIOR DE DOS BOTONES */
+        .menu-inferior { 
+            position: fixed; bottom: 0; left: 0; right: 0; height: 75px; 
+            background: rgba(15, 18, 22, 0.9); backdrop-filter: blur(10px); 
+            border-top: 1px solid rgba(196, 164, 108, 0.25); 
+            display: flex; justify-content: center; align-items: center; gap: 15px; padding: 0 20px; z-index: 100; 
+        }
+        .btn-nav { 
+            flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c;
+            color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none;
+            text-align: center; font-weight: bold; font-size: 12px; text-transform: uppercase;
+        }
+        .btn-salir-menu {
+            flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b;
+            color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer;
+            font-size: 12px; text-transform: uppercase; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>La Habitación</h1>
+    <div class="subtitulo">El reflejo del despojo</div>
+
+    <div id="mural" class="mural-espejo">
+        <div class="cuadrante" id="cuad-0">[Vacío]</div>
+        <div class="cuadrante" id="cuad-1">[Vacío]</div>
+        <div class="cuadrante" id="cuad-2">[Vacío]</div>
+        <div class="cuadrante" id="cuad-3">[Vacío]</div>
+    </div>
+
+    <div class="frase-intermedia">¿De qué te vas a despojar hoy?</div>
+
+    <div id="banco" class="banco-fragmentos"></div>
+    <div id="portal-cosmico" class="portal-universo">🔥 Entregar al Universo 🔥</div>
+
+    <div class="caja-narrativa">
+        <p id="relato-guia">"Encastrá los fragmentos de tus dolores en el mural para reconstruir tu reflejo."</p>
+    </div>
+
+    <nav class="menu-inferior">
+        <a href="vestidor.html" class="btn-nav">Vestidor</a>
+        <button class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
+    </nav>
+
+    <script>
+        const usuario = localStorage.getItem("usuarioLogueado") || "Anónimo";
+        let piezasCargadas = JSON.parse(localStorage.getItem(`fragmentos_${usuario}`)) || [];
+        
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioLogueado");
+            window.location.href = "salida.html";
+        }
+
+        // Se eliminó por completo el viejo "if" que te volvía a meter palabras de prueba al vaciar la memoria.
+        let piezasEncastradas = 0;
+
+        function actualizarEstado() {
+            const relato = document.getElementById('relato-guia');
+            const portal = document.getElementById('portal-cosmico');
+            
+            if (piezasCargadas.length === 0) {
+                relato.textContent = "No tenés fragmentos cargados. Dirigite a La Silla para redactar lo que deseás soltar.";
+                portal.style.display = 'none';
+            } else if (piezasEncastradas < piezasCargadas.length) {
+                relato.textContent = "Seguí despojándote... aún quedan fragmentos por soltar.";
+                portal.style.display = 'none'; 
+            } else {
+                relato.textContent = "Mural completo. Presioná el fuego cósmico para soltarlo de tu vida.";
+                portal.style.display = 'flex'; 
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const banco = document.getElementById('banco');
+            let encastrados = JSON.parse(localStorage.getItem(`encastrados_${usuario}`)) || [];
+
+            piezasCargadas.forEach((palabra, index) => {
+                const pieza = document.createElement('div');
+                pieza.className = 'pieza-espejo';
+                pieza.textContent = palabra;
+                pieza.setAttribute('data-index', index);
+                
+                pieza.addEventListener('touchstart', (e) => { e.preventDefault(); pieza.style.position = 'absolute'; pieza.style.zIndex = '1000'; }, { passive: false });
+                pieza.addEventListener('touchmove', (e) => { e.preventDefault(); let touch = e.targetTouches[0]; pieza.style.left = (touch.pageX - 45) + 'px'; pieza.style.top = (touch.pageY - 18) + 'px'; }, { passive: false });
+                
+                pieza.addEventListener('touchend', (e) => {
+                    let touch = e.changedTouches[0];
+                    pieza.style.display = 'none';
+                    let targetUnderFinger = document.elementFromPoint(touch.clientX, touch.clientY);
+                    pieza.style.display = 'flex'; 
+                    let cuadrante = targetUnderFinger ? targetUnderFinger.closest('.cuadrante') : null;
+                    let indiceEsperado = pieza.getAttribute('data-index');
+                    
+                    if (cuadrante && cuadrante.id === `cuad-${indiceEsperado}`) {
+                        cuadrante.innerHTML = ""; 
+                        pieza.classList.add('pieza-encastrada');
+                        pieza.style.position = 'absolute';
+                        cuadrante.appendChild(pieza);
+                        piezasEncastradas++;
+                        
+                        let encastradosActuales = JSON.parse(localStorage.getItem(`encastrados_${usuario}`)) || [];
+                        if (!encastradosActuales.map(String).includes(indiceEsperado.toString())) {
+                            encastradosActuales.push(indiceEsperado.toString());
+                            localStorage.setItem(`encastrados_${usuario}`, JSON.stringify(encastradosActuales));
+                        }
+
+                        actualizarEstado();
+                    } else { pieza.style.position = 'static'; pieza.style.zIndex = '10'; }
+                });
+
+                if (encastrados.map(String).includes(index.toString())) {
+                    pieza.classList.add('pieza-encastrada');
+                    pieza.style.position = 'absolute';
+                    const cuadranteDestino = document.getElementById(`cuad-${index}`);
+                    if (cuadranteDestino) {
+                        cuadranteDestino.innerHTML = "";
+                        cuadranteDestino.appendChild(pieza);
+                        piezasEncastradas++;
+                    }
+                } else {
+                    banco.appendChild(pieza);
+                }
+            });
+
+            actualizarEstado();
+        });
+
+        document.getElementById('portal-cosmico').addEventListener('touchstart', () => {
+            if(piezasCargadas.length > 0 && piezasEncastradas === piezasCargadas.length) {
+                document.body.style.opacity = "0";
+                setTimeout(() => { 
+                    // Limpieza total garantizada
+                    localStorage.removeItem(`fragmentos_${usuario}`); 
+                    localStorage.removeItem(`encastrados_${usuario}`); 
+                    window.location.href = "vestidor.html"; 
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>

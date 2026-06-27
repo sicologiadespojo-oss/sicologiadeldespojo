@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Sicología del Despojo - Soporte</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Montserrat:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        body {
+            padding: 24px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.6), rgba(10, 12, 16, 0.6)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
+            background-color: #0a0c10; text-align: center;
+        }
+        
+        .contenedor-soporte {
+            width: 100%; max-width: 340px;
+            box-sizing: border-box;
+        }
+
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin: 0 0 8px 0; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.9); }
+        .subtitulo { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.5px; color: #e3d3b4; margin-bottom: 25px; text-shadow: 0 2px 4px rgba(0,0,0,0.9); }
+        
+        .frase-recordatorio {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            font-style: italic;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+        }
+
+        .bloque-lineas {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .tarjeta-linea {
+            background: rgba(15, 18, 22, 0.8);
+            border: 1px solid rgba(196, 164, 108, 0.25);
+            border-radius: 6px;
+            padding: 15px;
+            text-align: left;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .tarjeta-linea h2 { margin: 0 0 6px 0; font-size: 12px; text-transform: uppercase; color: #c4a46c; letter-spacing: 0.5px; }
+        .tarjeta-linea p { margin: 0 0 12px 0; font-size: 11.5px; color: #cbd5e1; line-height: 1.4; }
+        
+        .btn-contacto {
+            display: inline-block;
+            width: 100%; padding: 10px; box-sizing: border-box;
+            background: transparent; border: 1px solid #c4a46c;
+            color: #c4a46c; text-decoration: none;
+            font-size: 11px; font-weight: bold; text-transform: uppercase;
+            border-radius: 4px; text-align: center; letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+        .btn-contacto:active { background: rgba(196, 164, 108, 0.2); }
+
+        .btn-volver {
+            background: rgba(196, 164, 108, 0.95);
+            border: none; color: #0a0c10;
+            width: 100%; padding: 12px;
+            font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
+            border-radius: 4px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .btn-volver:active { background: #a68958; transform: scale(0.98); }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-soporte">
+        <h1>Soporte Humano</h1>
+        <div class="subtitulo">Red de Contención</div>
+
+        <p class="frase-recordatorio">
+            "Eclipse funciona como un espejo para rebotar tus ideas, pero frente a las tormentas más profundas, la red más segura siempre será el corazón y la escucha de otro ser humano."
+        </p>
+
+        <div class="bloque-lineas">
+            <div class="tarjeta-linea">
+                <h2>Asistencia</h2>
+                <p>Atención telefónica gratuita, voluntaria y confidencial (Argentina).</p>
+                <a href="tel:135" class="btn-contacto">📞 Llamar al 135</a>
+                <a href="https://www.asistenciaalsuicida.org.ar/" target="_blank" class="btn-contacto" style="margin-top: 6px; border-color: rgba(255,255,255,0.2); color: #fff;">🌐 Web / Chat Online</a>
+            </div>
+
+            <div class="tarjeta-linea">
+                <h2>Buscador Internacional</h2>
+                <p>Si te encuentras fuera de Argentina, encuentra líneas de crisis en tu país.</p>
+                <a href="https://findahelpline.com/" target="_blank" class="btn-contacto">🔍 Buscar Soporte Local</a>
+            </div>
+        </div>
+
+        <button class="btn-volver" onclick="window.history.back();">Volver al Portal</button>
+    </div>
+
+</body>
+</html>
