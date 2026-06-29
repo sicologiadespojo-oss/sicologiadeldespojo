@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Capítulo 3 - La Trampa de la Acumulación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Montserrat:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 25px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            min-height: 100vh;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.7), rgba(10, 12, 16, 0.7)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
+            background-color: #0a0c10; line-height: 1.7; text-align: justify;
+        }
+        .contenedor-lectura {
+            max-width: 500px; margin: 0 auto; padding-bottom: 60px;
+        }
+        h1 {
+            font-family: 'Cinzel', serif; color: #c4a46c;
+            font-size: 22px; text-align: center; margin-top: 20px;
+            margin-bottom: 5px; letter-spacing: 1px; text-shadow: 2px 4px 15px rgba(0,0,0,1);
+        }
+        .subtitulo {
+            font-family: 'Cinzel', serif; color: #a68958;
+            font-size: 14px; text-align: center; margin-bottom: 30px;
+            letter-spacing: 2px; text-transform: uppercase;
+        }
+        p {
+            font-size: 15px; margin-bottom: 20px; color: #cbd5e1;
+            text-shadow: 1px 1px 8px rgba(0,0,0,0.9);
+        }
+        .resaltado {
+            color: #c4a46c; font-weight: 600;
+        }
+        
+        /* BOTONES INFERIORES VIDRIOSOS */
+        .botones-fila {
+            display: flex; gap: 15px; max-width: 300px; margin: 40px auto 0 auto;
+        }
+        .btn-accion {
+            flex: 1; text-align: center; padding: 12px; border-radius: 4px; 
+            text-decoration: none; font-weight: bold; font-size: 11px; 
+            text-transform: uppercase; letter-spacing: 1px; transition: all 0.2s ease;
+            background: rgba(15, 18, 22, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        
+        .btn-volver {
+            border: 1px solid #c4a46c; color: #c4a46c;
+        }
+        .btn-volver:active { background: rgba(196, 164, 108, 0.2); }
+        
+        .btn-descargar-pdf {
+            border: 1px solid rgba(255, 255, 255, 0.4); color: #fff;
+        }
+        .btn-descargar-pdf:active { background: rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-lectura">
+        <h1>Capítulo 3</h1>
+        <div class="subtitulo">La Trampa de la Acumulación</div>
+        
+        <p>Nos enseñaron que valemos por lo que tenemos, por los títulos que juntamos o por las metas que tachamos en una lista. Caer en <span class="resaltado">la trampa de la acumulación</span> es creer que el próximo objeto, el próximo logro o la próxima validación externa va a llenar ese vacío que sentimos.</p>
+        
+        <p>El problema no son las cosas, sino la ilusión de control que nos generan. Nos aferramos a lo material o a viejas identidades por miedo a descubrir quiénes somos cuando nos quedamos a solas con nosotros mismos. Cuanto más pesado es nuestro equipaje, más difícil se vuelve cambiar de rumbo.</p>
+        
+        <p>Despojarse es entender que la verdadera seguridad no se construye sumando capas hacia afuera, sino fortaleciendo el eje que llevás adentro.</p>
+        
+        <div class="botones-fila">
+            <a href="refugio.html" class="btn-accion btn-volver">Volver</a>
+            <a href="capitulo3.pdf" download="Capitulo_3_La_Trampa_de_la_Acumulacion.pdf" class="btn-accion btn-descargar-pdf">📥 PDF</a>
+        </div>
+    </div>
+
+</body>
+</html>

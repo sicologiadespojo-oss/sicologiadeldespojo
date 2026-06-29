@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Podcast - Sicología del Despojo</title>
+    
+    <script>
+        // Verificación de seguridad (Patovica) - Redirige directo a index.html
+        if (!localStorage.getItem("usuarioLogueado")) {
+            window.location.href = "index.html";
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Montserrat:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 20px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: flex-start;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.65), rgba(10, 12, 16, 0.65)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
+            background-color: #0a0c10; text-align: center;
+            padding-bottom: 110px;
+        }
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin-top: 20px; margin-bottom: 15px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
+        
+        /* BANNER DE BIENVENIDA */
+        .banner-frase {
+            background: rgba(196, 164, 108, 0.1);
+            border-left: 3px solid #c4a46c;
+            border-right: 3px solid #c4a46c;
+            padding: 15px;
+            margin-bottom: 30px;
+            max-width: 340px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .banner-frase p {
+            margin: 0;
+            font-size: 13px;
+            font-style: italic;
+            color: #c4a46c;
+            line-height: 1.5;
+        }
+
+        .grid-zen { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 350px; }
+        
+        /* TARJETA DE AUDIO MODIFICADA */
+        .tarjeta-sonido {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid #c4a46c; color: #e2e8f0; border-radius: 8px;
+            padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+        .info-sonido { font-family: 'Cinzel', serif; font-size: 15px; display: flex; align-items: center; gap: 8px; color: #fff; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* CONTROLES */
+        .controles-fila { display: flex; align-items: center; gap: 15px; width: 100%; justify-content: center; margin-bottom: 5px; }
+        
+        .btn-reproductor {
+            background: #c4a46c; border: none; color: #0a0c10; font-size: 12px; font-weight: bold;
+            padding: 8px 20px; border-radius: 4px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+            transition: all 0.2s ease;
+        }
+        .btn-reproductor:active { background: #a68958; }
+        
+        /* BARRA DE VOLUMEN */
+        .control-volumen { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #c4a46c; }
+        .control-volumen input[type=range] {
+            -webkit-appearance: none; width: 80px; background: rgba(255,255,255,0.2); height: 4px; border-radius: 2px; outline: none;
+        }
+        .control-volumen input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #c4a46c; cursor: pointer;
+        }
+
+        /* FILA DE DESCARGAS */
+        .descargas-fila {
+            display: flex; gap: 10px; width: 100%; justify-content: center;
+            border-top: 1px solid rgba(196, 164, 108, 0.2); padding-top: 10px; margin-top: 5px;
+        }
+        .btn-descarga {
+            flex: 1; background: rgba(10, 12, 16, 0.5); border: 1px solid rgba(196, 164, 108, 0.5);
+            color: #e1e4e6; font-size: 10px; padding: 6px 10px; border-radius: 4px; text-decoration: none;
+            text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+        }
+        .btn-descarga:active { background: rgba(196, 164, 108, 0.2); }
+
+        /* MENÚ INFERIOR */
+        .menu-inferior { 
+            position: fixed; bottom: 0; left: 0; right: 0; height: 75px; 
+            background: rgba(15, 18, 22, 0.95); backdrop-filter: blur(10px); 
+            border-top: 1px solid rgba(196, 164, 108, 0.25); 
+            display: flex; justify-content: center; align-items: center; gap: 15px; padding: 0 20px; z-index: 100; 
+        }
+        .btn-nav { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c; color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 12px; text-transform: uppercase; }
+        .btn-salir-menu { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer; font-size: 12px; text-transform: uppercase; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Audios de Introspección</h1>
+    
+    <!-- BANNER CON FRASE IDENTITARIA -->
+    <div class="banner-frase">
+        <p>"Despojarse no es quedarse sin nada, es vaciarse de lo que sobra para hacer espacio a lo que verdaderamente importa."</p>
+    </div>
+    
+    <div class="grid-zen">
+        <!-- CAPÍTULO 1 -->
+        <div class="tarjeta-sonido">
+            <div class="info-sonido">🎙️ 1. El Ruido de Fondo</div>
+            <audio id="audio-cap1" src="capitulo1.mp3"></audio>
+            <div class="controles-fila">
+                <button class="btn-reproductor" id="btn-cap1" onclick="alternarSonido('cap1')">Escuchar</button>
+                <div class="control-volumen">
+                    <span>🔈</span>
+                    <input type="range" min="0" max="1" step="0.1" value="0.7" oninput="cambiarVolumen('cap1', this.value)">
+                    <span>🔊</span>
+                </div>
+            </div>
+            <div class="descargas-fila">
+                <a href="capitulo1.mp3" download="Capitulo_1_El_Ruido_de_Fondo.mp3" class="btn-descarga">📥 Audio</a>
+                <a href="capitulo1.html" target="_blank" class="btn-descarga">📄 Texto</a>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO 2 -->
+        <div class="tarjeta-sonido">
+            <div class="info-sonido">🎙️ 2. El Arte de la Poda</div>
+            <audio id="audio-cap2" src="capitulo2.mp3"></audio>
+            <div class="controles-fila">
+                <button class="btn-reproductor" id="btn-cap2" onclick="alternarSonido('cap2')">Escuchar</button>
+                <div class="control-volumen">
+                    <span>🔈</span>
+                    <input type="range" min="0" max="1" step="0.1" value="0.7" oninput="cambiarVolumen('cap2', this.value)">
+                    <span>🔊</span>
+                </div>
+            </div>
+            <div class="descargas-fila">
+                <a href="capitulo2.mp3" download="Capitulo_2_El_Arte_de_la_Poda.mp3" class="btn-descarga">📥 Audio</a>
+                <a href="capitulo2.html" target="_blank" class="btn-descarga">📄 Texto</a>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO 3 -->
+        <div class="tarjeta-sonido">
+            <div class="info-sonido">🎙️ 3. La Trampa de la Acumulación</div>
+            <audio id="audio-cap3" src="capitulo3.mp3"></audio>
+            <div class="controles-fila">
+                <button class="btn-reproductor" id="btn-cap3" onclick="alternarSonido('cap3')">Escuchar</button>
+                <div class="control-volumen">
+                    <span>🔈</span>
+                    <input type="range" min="0" max="1" step="0.1" value="0.7" oninput="cambiarVolumen('cap3', this.value)">
+                    <span>🔊</span>
+                </div>
+            </div>
+            <div class="descargas-fila">
+                <a href="capitulo3.mp3" download="Capitulo_3_La_Trampa_de_la_Acumulacion.mp3" class="btn-descarga">📥 Audio</a>
+                <a href="capitulo3.html" target="_blank" class="btn-descarga">📄 Texto</a>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO 4 -->
+        <div class="tarjeta-sonido">
+            <div class="info-sonido">🎙️ 4. Habitar tu Propio Vacío</div>
+            <audio id="audio-cap4" src="capitulo4.mp3"></audio>
+            <div class="controles-fila">
+                <button class="btn-reproductor" id="btn-cap4" onclick="alternarSonido('cap4')">Escuchar</button>
+                <div class="control-volumen">
+                    <span>🔈</span>
+                    <input type="range" min="0" max="1" step="0.1" value="0.7" oninput="cambiarVolumen('cap4', this.value)">
+                    <span>🔊</span>
+                </div>
+            </div>
+            <div class="descargas-fila">
+                <a href="capitulo4.mp3" download="Capitulo_4_Habitar_tu_Propio_Vacio.mp3" class="btn-descarga">📥 Audio</a>
+                <a href="capitulo4.html" target="_blank" class="btn-descarga">📄 Texto</a>
+            </div>
+        </div>
+
+        <!-- CAPÍTULO 5 -->
+        <div class="tarjeta-sonido">
+            <div class="info-sonido">🎙️ 5. Caminar Liviano</div>
+            <audio id="audio-cap5" src="capitulo5.mp3"></audio>
+            <div class="controles-fila">
+                <button class="btn-reproductor" id="btn-cap5" onclick="alternarSonido('cap5')">Escuchar</button>
+                <div class="control-volumen">
+                    <span>🔈</span>
+                    <input type="range" min="0" max="1" step="0.1" value="0.7" oninput="cambiarVolumen('cap5', this.value)">
+                    <span>🔊</span>
+                </div>
+            </div>
+            <div class="descargas-fila">
+                <a href="capitulo5.mp3" download="Capitulo_5_Caminar_Liviano.mp3" class="btn-descarga">📥 Audio</a>
+                <a href="capitulo5.html" target="_blank" class="btn-descarga">📄 Texto</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="menu-inferior">
+        <a href="vestidor.html" class="btn-nav">Vestidor</a>
+        <button class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
+    </nav>
+
+    <script>
+        function cerrarSesion() { 
+            localStorage.removeItem("usuarioLogueado"); 
+            window.location.href = "salida.html"; 
+        }
+
+        function alternarSonido(id) {
+            const elementoAudio = document.getElementById(`audio-${id}`);
+            const boton = document.getElementById(`btn-${id}`);
+
+            if (elementoAudio.paused) {
+                document.querySelectorAll('audio').forEach(aud => {
+                    if(!aud.paused) {
+                        aud.pause();
+                        aud.currentTime = 0;
+                        const btnId = aud.id.replace('audio-', 'btn-');
+                        const btn = document.getElementById(btnId);
+                        if(btn) {
+                            btn.textContent = "Escuchar";
+                            btn.style.background = "#c4a46c";
+                            btn.style.color = "#0a0c10";
+                        }
+                    }
+                });
+
+                elementoAudio.play();
+                boton.textContent = "Stop";
+                boton.style.background = "#ff6b6b";
+                boton.style.color = "#fff";
+            } else {
+                elementoAudio.pause();
+                elementoAudio.currentTime = 0; 
+                boton.textContent = "Escuchar";
+                boton.style.background = "#c4a46c";
+                boton.style.color = "#0a0c10";
+            }
+        }
+
+        function cambiarVolumen(id, valor) {
+            const elementoAudio = document.getElementById(`audio-${id}`);
+            elementoAudio.volume = valor;
+        }
+    </script>
+</body>
+</html>
